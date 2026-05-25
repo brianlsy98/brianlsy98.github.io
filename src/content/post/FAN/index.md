@@ -29,7 +29,7 @@ Let's start with a simple yet expressive formulation of the policy. The agent's 
 
 ![Policy](/post/FAN/figures/P.svg)
 
-This has been widely used since [DPG](https://proceedings.mlr.press/v32/silver14.pdf) and [DDPG](https://arxiv.org/pdf/1509.02971). Here, $$\pi_\theta$$ becomes more expressive than the standard Gaussian policies, since it can model all possible action distributions. Gaussian policies, i.e., $$\pi_\theta(\cdot|s)=\mathcal{N}(\mu_\theta,\sigma_\theta^2)$$, are limited to unimodal distributions.
+This has been widely used since [SVG](https://arxiv.org/abs/1510.09142) and [SAC](https://arxiv.org/abs/1801.01290). Here, $$\pi_\theta$$ becomes more expressive than the standard Gaussian policies, since it can model all possible action distributions. Gaussian policies, i.e., $$\pi_\theta(\cdot|s)=\mathcal{N}(\mu_\theta,\sigma_\theta^2)$$, are limited to unimodal distributions.
 
 ### (2) Expressive Constraint
 Now, we need $$\pi_\theta$$ not to deviate too much from the behavior of the dataset. Among various approaches, diffusion and flow models have proven highly effective for setting up such constraints. With these methods, we train a behavior policy $$\pi_\beta$$, which represents the policy that originally generated the offline dataset. This $$\pi_\beta$$ is then used as the policy constraint (e.g., $$D_{KL}(\pi_\theta||\pi_\beta)$$), forcing $$\pi_\theta$$ to output actions similar to the dataset. Learning $$\pi_\beta$$ is equivalent to a standard generative modeling problem, which explains why diffusion and flow matching are so successful here. Traditional Gaussian policies often assume a single mode and struggle to model $$\pi_\beta$$, whereas flow-based policies can easily capture complex, multimodal behaviors.
