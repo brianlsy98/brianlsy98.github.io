@@ -1,11 +1,11 @@
 .github-card {
-	@apply bg-global-text/5 rounded-md px-4 py-3;
+	@apply border-2 border-border rounded-md px-4 py-3;
 
 	.gh-title {
 		@apply relative flex items-center gap-2 text-base;
 
 		.gh-avatar {
-			@apply bg-global-text/20 h-6 w-6 flex-none rounded-full bg-none bg-cover bg-center;
+			@apply bg-border h-6 w-6 flex-none rounded-full bg-none bg-cover bg-center;
 		}
 		.gh-text {
 			@apply line-clamp-2;
@@ -62,7 +62,7 @@
 		.gh-title .gh-avatar,
 		.gh-description,
 		.gh-chips span {
-			@apply bg-global-text/50 animate-pulse rounded-xl text-transparent;
+			@apply bg-border animate-pulse rounded-xl text-transparent;
 		}
 		.gh-chips span:before {
 			@apply bg-transparent;

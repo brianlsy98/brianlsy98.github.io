@@ -8,17 +8,18 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	withDesc?: boolean;
 };
 
-const { as: Tag = "div", post, withDesc = false } = Astro.props;
+const { as: Tag = "div", post, withDesc = true } = Astro.props;
 ---
 
 <FormattedDate
-	class="min-w-30 font-semibold text-gray-600 dark:text-gray-400"
+	class="metadata mb-1.5 block"
 	date={post.data.publishDate}
+	dateTimeOptions={{ timeZone: "UTC", month: "short" }}
 />
-<Tag>
-	{post.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={`/posts/${post.id}/`}>
+<Tag class="text-base font-bold">
+	{post.data.draft && <span class="text-accent">(Draft) </span>}
+	<a class="hover:underline" href={`/posts/${post.id}/`}>
 		{post.data.title}
 	</a>
 </Tag>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
+{withDesc && <p class="mt-2">{post.data.description}</p>}

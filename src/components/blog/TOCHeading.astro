@@ -12,12 +12,12 @@ const {
 
 <li class={`${depth > 2 ? "ms-2" : ""}`}>
 	<a
-		class={`line-clamp-2 ${depth <= 2 ? "mt-3 text-[13px]" : "mt-2 text-[11px]"}`}
+		class={`block hover:underline ${depth <= 2 ? "text-sm font-semibold" : "mt-1 text-sm text-accent"}`}
 		href={`#${slug}`}>{text}</a
 	>
 	{
 		!!children.length && (
-			<ul class="list-disc ps-5">
+			<ul class="border-s border-border ps-1">
 				{children.map((subheading) => (
 					<Astro.self heading={subheading} />
 				))}

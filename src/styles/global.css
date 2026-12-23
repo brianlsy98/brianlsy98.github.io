@@ -1,48 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
 /* would like to ignore ./src/pages/og-image/[slug].png.ts */
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 /* config for tailwindcss-typography plugin */
 @config "../../tailwind.config.ts";
 
-/* use a selector-based strategy for dark mode */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
-	--color-global-bg: oklch(98.48% 0 0);
-	--color-global-text: oklch(26.99% 0.0096 235.05);
-	--color-link: oklch(55.44% 0.0431 185.69);
-	--color-accent: oklch(55.27% 0.195 19.06);
-	--color-accent-2: oklch(18.15% 0 0);
-	--color-quote: oklch(55.27% 0.195 19.06);
+	--font-sans: "Lato", system-ui, sans-serif;
+	--text-base--line-height: 1.6;
+
+	--color-global-bg: #f7f4ed;
+	--color-global-text: #404230;
+	--color-accent: #5b5d46;
+	--color-border: #b7b5a3;
+
+	--color-link: var(--color-accent);
+	--color-accent-2: var(--color-global-text);
+	--color-quote: var(--color-accent);
+	--color-divider: var(--color-border);
+	--color-focus: var(--color-accent);
 }
 
 @layer base {
 	html {
-		color-scheme: light dark;
+		color-scheme: only light;
+		color: var(--color-global-text);
 		accent-color: var(--color-accent);
 		background-color: var(--color-global-bg);
 		scrollbar-gutter: stable;
-
-		&[data-theme="light"] {
-			color-scheme: light;
-		}
-
-		&[data-theme="dark"] {
-			color-scheme: dark;
-			--color-global-bg: oklch(23.64% 0.0045 248);
-			--color-global-text: oklch(83.54% 0 264);
-			--color-link: oklch(70.44% 0.1133 349);
-			--color-accent: oklch(70.91% 0.1415 163.7);
-			--color-accent-2: oklch(94.66% 0 0);
-			--color-quote: oklch(94.8% 0.106 136.49);
-		}
 	}
 
 	body {
 		background-color: var(--color-global-bg);
-		font-family: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+		@apply text-base;
+	}
+
+	svg:not([fill]) {
+		fill: currentColor;
+	}
+
+	:focus-visible {
+		outline-color: var(--color-focus);
 	}
 
 	:target {
@@ -55,46 +53,6 @@
 
 	::view-transition {
 		background-color: var(--color-global-bg);
-	}
-
-	/* biome-ignore lint/correctness/noUnknownTypeSelector: View Transition pseudo-elements use the built-in root transition name. */
-	html[data-theme="dark"]::view-transition-old(root) {
-		animation-duration: 180ms;
-		animation-timing-function: ease;
-		background-color: var(--color-global-bg);
-		mix-blend-mode: normal;
-	}
-
-	/* biome-ignore lint/correctness/noUnknownTypeSelector: View Transition pseudo-elements use the built-in root transition name. */
-	html[data-theme="dark"]::view-transition-new(root) {
-		animation-duration: 180ms;
-		animation-timing-function: ease;
-		background-color: var(--color-global-bg);
-		mix-blend-mode: normal;
-	}
-
-	/* biome-ignore lint/correctness/noUnknownTypeSelector: View Transition pseudo-elements use the built-in root transition name. */
-	html[data-theme="dark"]::view-transition-old(root) {
-		animation-name: dark-page-fade-out;
-	}
-
-	/* biome-ignore lint/correctness/noUnknownTypeSelector: View Transition pseudo-elements use the built-in root transition name. */
-	html[data-theme="dark"]::view-transition-new(root) {
-		animation-name: dark-page-fade-in;
-	}
-
-	@keyframes dark-page-fade-out {
-		to {
-			filter: blur(8px);
-			opacity: 0;
-		}
-	}
-
-	@keyframes dark-page-fade-in {
-		from {
-			filter: blur(8px);
-			opacity: 0;
-		}
 	}
 
 	/* Astro image responsive styles, modified from -> https://docs.astro.build/en/guides/images/#responsive-image-styles */
@@ -118,20 +76,85 @@
 		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
 	}
 
-	.title {
-		@apply text-accent-2 text-2xl font-semibold;
-		font-family: "Roboto Slab", ui-serif, Georgia, Cambria, serif;
+	.title,
+	.section-title {
+		@apply text-2xl leading-tight font-bold tracking-[-0.5px];
+	}
+
+	.page-heading {
+		@apply mb-5 min-h-[53px] border-b border-border pe-12 pt-1 pb-4;
+	}
+
+	.panel {
+		@apply min-w-0 border-2 border-border p-3.5 min-[741px]:px-[19px] min-[741px]:py-[17px];
+	}
+
+	.metadata {
+		@apply font-mono text-sm font-semibold tracking-wide text-accent uppercase;
+	}
+
+	.action {
+		@apply border-2 border-accent px-3 py-[7px] text-sm max-[741px]:px-[9px];
+	}
+
+	.action:not(:disabled):hover,
+	.action:focus-visible {
+		@apply border-global-text bg-global-text text-global-bg;
 	}
 }
 
 @utility prose {
+	--tw-prose-counters: var(--color-global-text);
+	--tw-prose-td-borders: var(--color-border);
 	--tw-prose-body: var(--color-global-text);
 	--tw-prose-bold: var(--color-global-text);
 	--tw-prose-bullets: var(--color-global-text);
 	--tw-prose-code: var(--color-global-text);
 	--tw-prose-headings: var(--color-accent-2);
-	--tw-prose-hr: 0.5px dashed #666;
+	--tw-prose-hr: var(--color-divider);
 	--tw-prose-links: var(--color-global-text);
 	--tw-prose-quotes: var(--color-quote);
-	--tw-prose-th-borders: #666;
+	--tw-prose-th-borders: var(--color-divider);
+}
+
+/* Match KaTeX's inline green highlights to the active theme. */
+.katex [style*="color:green"] {
+	@apply text-accent!;
+}
+
+.prose.article-copy {
+	font-size: inherit;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.article-copy :where(h2, h3) {
+	letter-spacing: -0.25px;
+	margin-block: 1.4em 0.55em;
+}
+
+.article-copy h2 {
+	@apply text-2xl leading-tight;
+}
+
+.article-copy h3 {
+	@apply text-base font-bold;
+}
+
+.article-copy > :first-child {
+	margin-top: 0;
+}
+
+.article-copy .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: 4px;
+}
+
+/* Keep long inline equations within the reading column. */
+.article-copy :not(.katex-display) > .katex {
+	display: inline-block;
+	max-width: 100%;
+	overflow-x: auto;
+	vertical-align: middle;
 }

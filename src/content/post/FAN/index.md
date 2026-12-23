@@ -2,15 +2,15 @@
 title: "Efficiency vs. Expressivity in Offline RL"
 description: "How to efficiently leverage flow policies and distributional critics in offline reinforcement learning."
 publishDate: "2026-03-09"
-tags: ["RL", "GenerativeModels"]
+tags: ["RL", "Diffusion"]
 showOnSite: true
 ---
 
 ## Online vs. Offline RL
 
-Reinforcement learning (RL) is about learning through trial and error. An agent takes an action, observes the result, and receives a reward signal. Over time, a policy is learned to maximize reward. This setting is known as $$\textcolor{green}{\texttt{online RL}}$$, where the agent continuously interacts with the environment while learning. Online RL is flexible, but can be expensive, slow, or unsafe in real-world, e.g., deep-sea exploration or space environments.
+Reinforcement learning (RL) is about learning through trial and error. An agent takes an action, observes the result, and receives a reward signal. Over time, a policy is learned to maximize reward. This setting is known as **online RL**, where the agent continuously interacts with the environment while learning. Online RL is flexible, but can be expensive, slow, or unsafe in real-world, e.g., deep-sea exploration or space environments.
 
-In $$\textcolor{green}{\texttt{offline RL}}$$, the agent *does not* interact with the environment during training. Instead, it learns from a fixed pre-collected dataset. This setup is generally safer and more cost-effective, especially when real-world interaction is risky. However, it is also more challenging; the agent cannot gather new data to correct its errors and must generalize solely based on the dataset's support.
+In **offline RL**, the agent *does not* interact with the environment during training. Instead, it learns from a fixed pre-collected dataset. This setup is generally safer and more cost-effective, especially when real-world interaction is risky. However, it is also more challenging; the agent cannot gather new data to correct its errors and must generalize solely based on the dataset's support.
 
 Therefore, the key challenge in offline RL is optimizing the learning policy while constraining it to the available dataset.
 Actions not in the dataset may appear good during offline training, but can actually perform poorly online.

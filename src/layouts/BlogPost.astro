@@ -3,7 +3,6 @@ import { type CollectionEntry, render } from "astro:content";
 
 import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
-import WebMentions from "@/components/blog/webmentions/index.astro";
 
 import BaseLayout from "./Base.astro";
 
@@ -28,19 +27,16 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 	}}
 >
 	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
-		<div class="flex flex-col gap-10 min-[1080px]:flex-row min-[1080px]:items-start min-[1080px]:justify-start min-[1080px]:gap-14">
+		<div id="blog-hero"><Masthead content={post} readingTime={readingTime} /></div>
+		<div class="flex flex-col gap-4 min-[960px]:flex-row min-[960px]:items-start">
 			{!!headings.length && <TOC headings={headings} />}
-			<div
-				class="prose prose-sm prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-gray-600 prose-headings:hover:before:text-accent mx-auto w-full max-w-[72ch] min-[1080px]:flex-1 sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
-			>
+			<div class="panel prose article-copy w-full max-w-none min-[960px]:flex-1">
 				<slot />
-				<WebMentions />
 			</div>
 		</div>
 	</article>
 	<button
-		class="hover:border-link fixed end-4 bottom-8 z-90 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all transition-discrete duration-300 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700"
+		class="hover:border-link fixed end-4 bottom-8 z-90 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center border-2 bg-global-bg border-divider opacity-0 transition-all transition-discrete duration-300 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12"
 		data-show="false"
 		id="to-top-btn"
 	>
@@ -71,94 +67,6 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 		});
 	}
 
-	// Seed with current time so each full page load gets a fresh image URL.
-	let svgRenderRevision = Date.now();
-
-	function syncPostSvgTheme(forceRefresh = false, themeOverride?: string) {
-		const theme =
-			themeOverride === "dark" || themeOverride === "light"
-				? themeOverride
-				: document.documentElement.getAttribute("data-theme") === "dark"
-					? "dark"
-					: "light";
-		const svgImages = document.querySelectorAll<HTMLImageElement>(
-			".prose img[src$='.svg'], .prose img[data-svg-base-src]",
-		);
-
-		if (forceRefresh) {
-			svgRenderRevision += 1;
-		}
-
-		svgImages.forEach((img) => {
-			const baseSrc = img.dataset.svgBaseSrc ?? img.getAttribute("src");
-
-			if (!baseSrc) {
-				return;
-			}
-
-			img.dataset.svgBaseSrc = baseSrc;
-
-			const svgUrl = new URL(baseSrc, window.location.href);
-			svgUrl.searchParams.set("theme", theme);
-			svgUrl.searchParams.set("rev", String(svgRenderRevision));
-			img.src = `${svgUrl.pathname}${svgUrl.search}${svgUrl.hash}`;
-		});
-	}
-
-	scrollBtn.addEventListener("click", () => {
-		document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
-	});
-
 	const observer = new IntersectionObserver(callback);
 	observer.observe(targetHeader);
-
-	syncPostSvgTheme(true);
-
-	const windowWithSvgHandlers = window as Window & {
-		__postSvgAfterSwapHandler__?: () => void;
-		__postSvgThemeHandler__?: (event?: Event) => void;
-		__postSvgThemeObserver__?: MutationObserver;
-	};
-
-	if (windowWithSvgHandlers.__postSvgThemeHandler__) {
-		document.removeEventListener("theme-change", windowWithSvgHandlers.__postSvgThemeHandler__);
-	}
-
-	if (windowWithSvgHandlers.__postSvgAfterSwapHandler__) {
-		document.removeEventListener("astro:after-swap", windowWithSvgHandlers.__postSvgAfterSwapHandler__);
-	}
-	if (windowWithSvgHandlers.__postSvgThemeObserver__) {
-		windowWithSvgHandlers.__postSvgThemeObserver__.disconnect();
-	}
-
-	windowWithSvgHandlers.__postSvgThemeHandler__ = (event?: Event) => {
-		const nextTheme =
-			event instanceof CustomEvent && (event.detail?.theme === "dark" || event.detail?.theme === "light")
-				? event.detail.theme
-				: undefined;
-		syncPostSvgTheme(true, nextTheme);
-	};
-	windowWithSvgHandlers.__postSvgAfterSwapHandler__ = () => syncPostSvgTheme(true);
-
-	document.addEventListener("theme-change", windowWithSvgHandlers.__postSvgThemeHandler__);
-	document.addEventListener("astro:after-swap", windowWithSvgHandlers.__postSvgAfterSwapHandler__);
-
-	windowWithSvgHandlers.__postSvgThemeObserver__ = new MutationObserver(() => syncPostSvgTheme(true));
-	windowWithSvgHandlers.__postSvgThemeObserver__.observe(document.documentElement, {
-		attributes: true,
-		attributeFilter: ["data-theme"],
-	});
 </script>
-
-<style>
-	/* Mobile fallback: some browsers don't re-evaluate SVG light/dark colors on theme toggle. */
-	@media (max-width: 1023px) {
-		:global(html[data-theme="dark"] .prose img[data-svg-base-src]) {
-			filter: invert(1) hue-rotate(180deg);
-		}
-
-		:global(html[data-theme="light"] .prose img[data-svg-base-src]) {
-			filter: none;
-		}
-	}
-</style>

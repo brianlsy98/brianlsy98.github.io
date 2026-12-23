@@ -1,147 +1,123 @@
 ---
+import { getEntry } from "astro:content";
+import TagIcon from "@/components/icons/TagIcon.astro";
+import { hasPostPage } from "@/data/post";
 import type { Publication } from "@/data/publication";
-import { siteConfig } from "@/site.config";
 
 interface Props {
 	paper: Publication;
-	enlargeSvgFigure?: boolean;
-	showFigure?: boolean;
-	linksBelowSummary?: boolean;
+	featured?: boolean;
 }
 
-const {
-	paper,
-	enlargeSvgFigure = false,
-	showFigure = true,
-	linksBelowSummary = false,
-} = Astro.props;
-const figureSrc = paper.figure ?? "";
-const shouldRenderFigure = showFigure && figureSrc.length > 0;
-const isSvgFigure = shouldRenderFigure && figureSrc.toLowerCase().endsWith(".svg");
-const useEnlargedSvg = shouldRenderFigure && enlargeSvgFigure && isSvgFigure;
-const isFanFigure = figureSrc === "/post/FAN/figures/FLOPvsPERF.svg";
-const svgCropClass =
-	useEnlargedSvg && isFanFigure ? "transform-gpu scale-[1.18] translate-y-[9%]" : "";
+const { paper, featured = false } = Astro.props;
+const shortTitle = featured ? paper.shortTitle : undefined;
+const figure = featured ? paper.figure : undefined;
+const authors = paper.authors.split(", ");
+const post = paper.postSlug ? await getEntry("post", paper.postSlug) : undefined;
+const tags = featured ? (post?.data.tags ?? []) : [];
 
-const siteOrigin = new URL(siteConfig.url).origin;
-let blogUrl = paper.blogUrl;
-let blogUrlIsExternal = false;
-
-if (blogUrl) {
-	const parsedBlogUrl = new URL(blogUrl, siteConfig.url);
-	blogUrlIsExternal = parsedBlogUrl.origin !== siteOrigin;
-	blogUrl = blogUrlIsExternal
-		? paper.blogUrl
-		: `${parsedBlogUrl.pathname}${parsedBlogUrl.search}${parsedBlogUrl.hash}`;
-}
+// Empty URLs reserve disabled buttons. Omitted URLs hide them.
+const actions = [
+	{ label: "Paper", href: paper.paperUrl, external: true },
+	{ label: "Code", href: paper.codeUrl, external: true },
+	{
+		label: "Blog Post",
+		href: post && hasPostPage(post) ? `/posts/${post.id}/` : paper.postSlug ? "" : undefined,
+		external: false,
+	},
+].filter(({ href }) => href !== undefined);
 ---
 
 <div
 	class:list={[
-		shouldRenderFigure && "grid items-start gap-3 sm:gap-4",
-		shouldRenderFigure &&
-			(useEnlargedSvg
-				? "grid-cols-1 sm:grid-cols-[320px_1fr]"
-				: "grid-cols-1 sm:grid-cols-[220px_1fr]"),
+		figure && "grid grid-cols-1 items-start gap-3 sm:gap-4 min-[741px]:grid-cols-[clamp(224px,30vw,300px)_1fr]",
 	]}
 >
 	{
-		shouldRenderFigure && (
-			<div
-				class:list={[
-					"w-full overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900",
-					useEnlargedSvg ? "aspect-[16/10]" : "aspect-square",
-				]}
-			>
-				{
-					isSvgFigure ? (
-						<object
-							aria-label={`Figure for ${paper.title}`}
-							class:list={["h-full w-full object-contain", svgCropClass]}
-							data={figureSrc}
-							data-publication-svg="true"
-							role="img"
-							type="image/svg+xml"
-						/>
-					) : (
-						<img
-							alt={`Figure for ${paper.title}`}
-							class:list={["h-full w-full object-contain", svgCropClass]}
-							height={useEnlargedSvg ? 320 : 220}
-							src={figureSrc}
-							width={useEnlargedSvg ? 320 : 220}
-						/>
-					)
-				}
-			</div>
+		figure && (
+			<a href={figure.src} class="block aspect-[16/10] w-full self-center overflow-hidden border-2 border-border">
+				<img
+					alt={`Figure for ${paper.title}`}
+					class:list={["h-full w-full object-contain", figure.crop]}
+					src={figure.src}
+				/>
+			</a>
 		)
 	}
 	<div>
-		<h3 class="text-base font-semibold leading-snug">{paper.title}</h3>
-		<p
-			class="mt-1 text-sm"
-			set:html={paper.authors.replaceAll(
-				"Sungyoung Lee",
-				'<span class="text-accent font-semibold underline">Sungyoung Lee</span>',
-			)}
-		/>
-		<p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
-			<span>{paper.venue}</span>
+		<div class="publication-heading">
+			<h3 class:list={["font-semibold leading-snug", shortTitle ? "text-2xl text-balance" : "text-base"]}>
+				<span>{shortTitle?.name ?? paper.title}</span>
+				{shortTitle && <span class="subtitle text-base font-normal leading-snug">{shortTitle.subtitle}</span>}
+			</h3>
 			{
-				!linksBelowSummary && (
-					<>
-						<a class="cactus-link font-normal" href={paper.paperUrl} target="_blank">
-							Paper
-						</a>
-						{
-							paper.codeUrl && (
-								<a class="cactus-link font-normal" href={paper.codeUrl} target="_blank">
-									Code
-								</a>
-							)
-						}
-						{
-							blogUrl && (
-								<a
-									class="cactus-link font-normal"
-									href={blogUrl}
-									target={blogUrlIsExternal ? "_blank" : undefined}
-								>
-									Blog Post
-								</a>
-							)
-						}
-					</>
+				tags.length > 0 && (
+					<ul aria-label="Blog tags" class="flex flex-wrap justify-end gap-x-2 text-sm text-accent">
+						{tags.map((tag, index) => (
+							<li class="inline-flex items-center gap-1">
+								{index === 0 && <TagIcon class="size-5 shrink-0" />}
+								<a class="hover:underline" href={`/tags/${tag}/`}>#{tag}</a>
+							</li>
+						))}
+					</ul>
 				)
 			}
+		</div>
+		<p class="mt-1">
+			{
+				authors.map((author, index) => {
+					const isProfileAuthor = author === "Sungyoung Lee";
+					const name = isProfileAuthor || index === 0 || index === authors.length - 1
+						? author
+						: author.replace(/(\S)\S*(?= )/g, "$1.");
+					const highlight = isProfileAuthor && "text-accent font-semibold underline";
+					return <>{index > 0 && ", "}<span class:list={[highlight]}>{name}</span></>;
+				})
+			}
 		</p>
-		<p class="mt-3 text-sm opacity-85">{paper.summary}</p>
+		<p class="metadata mt-2 normal-case italic">{paper.venue} {paper.year}{paper.distinction && ` (${paper.distinction})`}</p>
+		{paper.summary && <p class="mt-3">{paper.summary}</p>}
 		{
-			linksBelowSummary && (
-				<div class="mt-3 flex flex-wrap gap-3 text-sm">
-					<a class="cactus-link" href={paper.paperUrl} target="_blank">
-						Paper
-					</a>
-					{
-						paper.codeUrl && (
-							<a class="cactus-link" href={paper.codeUrl} target="_blank">
-								Code
-							</a>
+			actions.length > 0 && (
+				<div class="mt-3 flex flex-wrap gap-2 font-mono">
+					{actions.map(({ label, href, external }) =>
+						href ? (
+							<a class="action" href={href} target={external ? "_blank" : undefined}>{label}</a>
+						) : (
+							<button class="action cursor-not-allowed text-accent" type="button" disabled>{label}</button>
 						)
-					}
-					{
-						blogUrl && (
-							<a
-								class="cactus-link"
-								href={blogUrl}
-								target={blogUrlIsExternal ? "_blank" : undefined}
-							>
-								Blog Post
-							</a>
-						)
-					}
+					)}
 				</div>
 			)
 		}
 	</div>
 </div>
+
+<style>
+	.publication-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	@media (max-width: 620px), (741px <= width < 960px) {
+		.publication-heading {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			row-gap: 0;
+		}
+
+		.publication-heading h3:has(.subtitle) {
+			display: contents;
+		}
+
+		.subtitle, .publication-heading h3:only-child {
+			grid-column: 1 / -1;
+		}
+
+		.publication-heading ul {
+			grid-area: 1 / 2;
+		}
+	}
+</style>

@@ -20,13 +20,8 @@ export default {
 							borderLeftWidth: "0",
 						},
 						code: {
-							border: "1px dotted #666",
+							border: "1px dotted var(--color-divider)",
 							borderRadius: "2px",
-						},
-						kbd: {
-							"&:where([data-theme='dark'], [data-theme='dark'] *)": {
-								background: "var(--color-global-text)",
-							},
 						},
 						hr: {
 							borderTopStyle: "dashed",
@@ -55,13 +50,13 @@ export default {
 							borderBottomWidth: "none",
 						},
 						tfoot: {
-							borderTop: "1px dashed #666",
+							borderTop: "1px dashed var(--color-divider)",
 						},
 						thead: {
 							borderBottomWidth: "none",
 						},
 						"thead th": {
-							borderBottom: "1px dashed #666",
+							borderBottom: "1px dashed var(--color-divider)",
 							fontWeight: "700",
 						},
 						'th[align="center"], td[align="center"]': {

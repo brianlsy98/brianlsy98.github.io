@@ -40,12 +40,12 @@ const socialLinks: {
 		{
 			socialLinks.map(({ friendlyName, link, name }) => (
 				<li class="flex">
-					<a class="hover:text-link inline-block" href={link} rel="noreferrer" target="_blank">
+					<a class="hover:text-link inline-flex h-6 w-6 items-center justify-center" href={link} rel="noreferrer" target="_blank">
 						{
 							name === "mdi:X" ? (
-								<XIcon aria-hidden="true" class="h-5 w-5" focusable="false" />
+								<XIcon aria-hidden="true" class="h-4 w-4" focusable="false" />
 							) : (
-								<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name={name} />
+								<Icon aria-hidden="true" class="h-5 w-5" focusable="false" name={name} />
 							)
 						}
 						<span class="sr-only">{friendlyName}</span>
