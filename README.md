@@ -1,6 +1,16 @@
-# Live preview
+# Updating the website
 
-From the project root, run `pnpm install` once to install dependencies.
+Run these commands from the project root. Use pnpm 10 to match GitHub Actions.
+
+| Command | When to run it | What it does |
+| --- | --- | --- |
+| `pnpm install` | After cloning the repository or when dependencies change | Installs the packages listed in `package.json` using versions from `pnpm-lock.yaml`. |
+| `pnpm check` | Before pushing changes | Runs Astro's type checks, then uses Biome to check formatting and lint rules. |
+| `pnpm build` | When you want to verify the production site locally | Generates the static site in `dist/` and builds the Pagefind search index. Run `pnpm preview` to inspect the result. |
+
+Pushing to `master` triggers [GitHub Actions](https://github.com/brianlsy98/brianlsy98.github.io/actions) to build and publish the site. You can skip the local build for routine edits.
+
+## Live preview
 
 Start the development server whenever you want to preview changes.
 

@@ -24,7 +24,7 @@ export const researchPapers: Publication[] = [
 		summary:
 			"TL;DR: Distributional RL with FAN and adjoint matching. Achieves the best task performance and inference efficiency on robotics locomotion and manipulation tasks.",
 		figure: { src: "/post/NQA/figures/NQA-Perf.svg", crop: "scale-110 -translate-x-[1%]" },
-		paperUrl: "",
+		paperUrl: "https://arxiv.org/abs/2612.35966",
 		codeUrl: "https://github.com/brianlsy98/NQA",
 		postSlug: "nqa",
 	},
