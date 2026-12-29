@@ -1,5 +1,5 @@
 ---
-title: "Towards Data- & Compute- Efficient Reinforcement Learning"
+title: "Towards Data- & Compute-Efficient Reinforcement Learning"
 description: "Distributional RL with FAN and adjoint matching."
 publishDate: "2026-12-28"
 tags: ["RL", "Diffusion"]
@@ -11,25 +11,25 @@ draft: false
 
 <blockquote class="nqa-quote">
   <strong>We propose <a href="https://arxiv.org/abs/2612.35966">NQA</a>:<br>
-  <u>Data- & Compute- Efficient</u> Offline-to-Online RL algorithm<br>
+  <u>a Data- & Compute-Efficient</u> Offline-to-Online RL algorithm<br>
   that solves ultra long-horizon humanoid navigation tasks.</strong>
 </blockquote>
 
 <div id="nqa-viewer" class="not-prose">
-  <img class="mx-auto w-full max-w-md" width="320" height="320" src="/post/NQA/previews/nqa-puzzle-4x4-task1.webp" alt="puzzle-4x4, task 1" loading="lazy" />
+  <img class="mx-auto w-full max-w-md" width="320" height="320" src="/post/NQA/previews/nqa-humanoidmaze-giant-task4.webp" alt="humanoidmaze-giant, task 4" loading="lazy" />
   <div class="nqa-controls">
     <fieldset>
       <legend class="metadata normal-case">OGBench Env</legend>
-      <button type="button" aria-pressed="true">puzzle-4x4</button>
-      <button type="button" aria-pressed="false">humanoidmaze-giant</button>
+      <button type="button" aria-pressed="false">puzzle-4x4</button>
+      <button type="button" aria-pressed="true">humanoidmaze-giant</button>
       <button type="button" aria-pressed="false">cube-quadruple</button>
     </fieldset>
     <fieldset>
       <legend class="metadata normal-case">Task</legend>
-      <button type="button" aria-pressed="true">1</button>
+      <button type="button" aria-pressed="false">1</button>
       <button type="button" aria-pressed="false">2</button>
       <button type="button" aria-pressed="false">3</button>
-      <button type="button" aria-pressed="false">4</button>
+      <button type="button" aria-pressed="true">4</button>
       <button type="button" aria-pressed="false">5</button>
     </fieldset>
     <p class="nqa-summary">
@@ -183,31 +183,31 @@ draft: false
 ## Robotics Is Improving Chaotically Fast
 
 It's amazing to see rapid breakthroughs in recent robotics.
-Frontier models can zero-shot complex manipulation tasks (ex: [GPT-ADA](https://x.com/OpenAI/status/2135014457265009092), [Opus-5.6](https://x.com/claudeai/status/2135145197570859121), ...), and autonomous humanoids are emerging more and more (ex: [GR00T 2](https://x.com/yukez/status/2119880324075377094), [F.03](https://x.com/adcock_brett/status/2135405574384984472), [The Blind Skateboarder](https://x.com/aditya_bhatt/status/2135065536379666842), [SuperMimic](https://supermimic.github.io/), ...).
-However, I also see chaos on how to define new important problems to solve.
-**<u>The ability to adapt quickly has become important more than ever</u>**, and I was curious how autonomous agents can embrace such skills.
+Frontier models can zero-shot complex manipulation tasks (e.g., [GPT-ADA](https://x.com/OpenAI/status/2135014457265009092), [Opus-5.6](https://x.com/claudeai/status/2135145197570859121), ...), and autonomous humanoids are emerging more and more (e.g., [GR00T 2](https://x.com/yukez/status/2119880324075377094), [F.03](https://x.com/adcock_brett/status/2135405574384984472), [The Blind Skateboarder](https://x.com/aditya_bhatt/status/2135065536379666842), [SuperMimic](https://supermimic.github.io/), ...).
+However, I also see chaos in how new important problems are defined.
+**<u>The ability to adapt quickly has become more important than ever</u>**, and I was curious about how autonomous agents can acquire it.
 
 ## Learning How to Adapt Quickly
 
-I believe that learning for quick adaption should be efficient in two ways:
+I believe that learning for quick adaptation should be efficient in two ways:
 
 ### (1) Compute Efficient
 
-Time is gold. Both training and inference can benefit from **<u>high throughput and low latency</u>**-aware mechanisms.
-These can be achieved with parallel computing units such as GPUs (ex: [Flash Attention](https://arxiv.org/abs/2205.14135), [Mixture-of-Kittens](https://x.com/stuart_sul/status/2084670945713893725), ...), or algorithms that are mathematically well-crafted (ex: [PPO](https://arxiv.org/abs/1707.06347), [Mamba](https://arxiv.org/abs/2312.00752), [Gated Delta Net](https://arxiv.org/abs/2412.06464), [Score Centering](https://x.com/mrtnm/status/2100997113903477121), ...).
-Using small models is also highly related.
+Time is gold. Both training and inference can benefit from **<u>high-throughput, low-latency</u>** mechanisms.
+These can be achieved with parallel computing units such as GPUs (e.g., [Flash Attention](https://arxiv.org/abs/2205.14135), [Mixture-of-Kittens](https://x.com/stuart_sul/status/2084670945713893725), ...), or algorithms that are mathematically well-crafted (e.g., [PPO](https://arxiv.org/abs/1707.06347), [Mamba](https://arxiv.org/abs/2312.00752), [Gated Delta Net](https://arxiv.org/abs/2412.06464), [Score Centering](https://x.com/mrtnm/status/2100997113903477121), ...).
+Using small models also plays a big role.
 
 ### (2) Data Efficient
 
 One may say that time is the only thing that matters.
-However, there is a certain limit in the amount of data, and one should be also able to **<u>make the most out of the given data</u>**.
-This is not limited to learning physical intelligence, and is gaining more interest also for foundation models (ex: [Muon Optimizer](https://kellerjordan.github.io/posts/muon/), [Flapping Airplanes](https://flappingairplanes.com/), [Language Model Sleep](https://x.com/sang_yun_lee/status/2060083653380816933), ...).
+However, there is a limit to the amount of data available, so we should also be able to **<u>make the most of the data we have</u>**.
+This is not limited to physical intelligence; it is also gaining traction in foundation models (e.g., [Muon Optimizer](https://kellerjordan.github.io/posts/muon/), [Flapping Airplanes](https://flappingairplanes.com/), [Language Model Sleep](https://x.com/sang_yun_lee/status/2060083653380816933), ...).
 
 
 ## Reinforcement Learning (RL) Is One Way
 
 At the moment you need to adapt, prior data may not be effective anymore.
-Therefore, in this case, we need to quickly collect good enough data, and RL can play a role here ([ex: $\pi_1$ training](https://x.com/kvablack/status/2133374822013092350?Yg=Jg6n7gkvChSYOrm2gcg&s=20)).
+In this case, we need to quickly collect good-enough data, and RL can play a key role here ([e.g., $\pi_1$ training](https://x.com/kvablack/status/2133374822013092350?Yg=Jg6n7gkvChSYOrm2gcg&s=20)).
 Specifically, for continuous control, it is worth considering the following two:
 
 ### (1) Straight Flow Policy
@@ -216,14 +216,14 @@ Specifically, for continuous control, it is worth considering the following two:
 What I mean by straight flow policy here is a generative policy without iterative ODE/SDE sampling.
 I named it since direct flow policy sampling from t=0 to 1 in a single step forms a straight trajectory within the flow ODE.
 
-Shortly speaking, straight flow policies can theoretically cover every possible probability distributions with the fastest inference overhead. Gaussian policies are inference-efficient but cannot model various other distributions, and  standard diffusion and flow policies are inference-inefficient despite their theoretical advantage.
-Straight flow policies improve RL compute efficiency since lots of algorithms require policy sampling during both training and inference.
+In short, straight flow policies can theoretically represent any probability distribution with minimal inference overhead. Gaussian policies are inference-efficient but cannot model various other distributions, and standard diffusion and flow policies are inference-inefficient despite their theoretical advantage.
+Straight flow policies improve RL compute efficiency since many algorithms require policy sampling during both training and inference.
 
 ### (2) Offline-to-Online RL
 
 **<u>is data efficient</u>**.
 We don't need to explore from scratch when we already have a good set of trajectories.
-Highlighting successful cases (offline) and improving upon them (online) can lead to performance boost with less data.
+Highlighting successful cases (offline) and improving upon them (online) can lead to a performance boost with less data.
 
 <blockquote class="nqa-quote">
   <strong>Then, how should we best train <u>Straight Flow Policies</u> with <u>Offline-to-Online RL</u>?</strong>
@@ -231,20 +231,21 @@ Highlighting successful cases (offline) and improving upon them (online) can lea
 
 ## The Magic Black Box Should Model "Distributions"
 
-We need neural networks modeling the actor and the critic.
+We need neural networks to model the actor and the critic.
 First, we can easily define the straight flow actor with $a_\theta=\pi_\theta(s,\epsilon)$.
 Here, $s$ is the current state and $\epsilon\sim \mathcal{N}(0,I_d)$ with $d$ being the action dimension.
-This is enough to make the policy model complex action distributions.
+This is enough to model complex action distributions.
 
 Next, how should we model the critic?
 The standard way is to model "expected" returns, but there can be a loss of information.
-For example, the expected returns are the same when the policy obtains rewards of +10 and -10 with 50% probability each, as when it obtains +1 and -1 with 50% probability each.
+For example, the expected return is the same when the policy obtains rewards of +10 and -10 with 50% probability each, as when it obtains +1 and -1 with 50% probability each.
 **<u>However, we want to know how to consistently get the reward of +10</u>**.
-This is why we need to model the distribution of returns, and filter out the maximum possible outcomes.
+This is why we need to model the distribution of returns and extract the best possible outcomes.
 
 ## NQA Completes the Magic!
 
-This was the main motivation of our previous work [FAN](https://brianlsy98.github.io/posts/fan/). Building upon FAN, we found out that [adjoint matching](https://arxiv.org/abs/2409.08861) and [Q-chunking](https://arxiv.org/abs/2507.07969) can greatly improve the algorithm further, and named it:
+This was the main motivation of our previous work [FAN](https://brianlsy98.github.io/posts/fan/).
+Building upon FAN, we found that [adjoint matching](https://arxiv.org/abs/2409.08861) and [Q-chunking](https://arxiv.org/abs/2507.07969) can further improve the algorithm, and named it:
 
 <blockquote class="nqa-quote">
   <strong>"Noise-conditioned Q-Adjoint Anchoring (NQA)"</strong>
@@ -256,13 +257,13 @@ This was the main motivation of our previous work [FAN](https://brianlsy98.githu
   <div class="overflow-hidden">
     <img class="block w-full -my-[3%]" src="/post/NQA/figures/NQA-Overview.svg" alt="NQA overview" />
   </div>
-  <figcaption class="mt-2 text-center text-sm text-accent text-balance">(Left) QAA applies Flow Anchoring to the Straight Flow Policy towards the tilted distribution, and<br>
-  (Right) NQC extracts the maximum of Q-chunking critics which model distributional returns.</figcaption>
+  <figcaption class="mt-2 text-center text-sm text-accent text-balance">(Left) QAA applies Flow Anchoring to the Straight Flow Policy towards the tilted distribution.<br>
+  (Right) NQC extracts the maximum of Q-chunking critics that model distributional returns.</figcaption>
 </figure>
 
 NQA combines **<u>Noise-conditioned Q-Chunking (NQC)</u>** and **<u>Q-Adjoint Anchoring (QAA)</u>**.
 In short, NQC highlights +10 rewards over +1 with $Z^\pi$ by taking the maximum over our distributional critic $Q^\pi$,
-and QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fan/)) to our Straight Flow Policy towards the flow representing the tilted distribution formed with $Z^\pi$.
+and QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fan/)) to our Straight Flow Policy towards the flow representing the tilted behavior distribution formed with $Z^\pi$.
 
 ### Performance
 
