@@ -11,7 +11,7 @@ draft: false
 
 <blockquote class="nqa-quote">
   <strong>We propose <a href="https://arxiv.org/abs/2612.35966">NQA</a>:<br>
-  <u>a Data- & Compute-Efficient</u> Offline-to-Online RL algorithm<br>
+  a <u>Data- & Compute-Efficient</u> Offline-to-Online RL algorithm<br>
   that solves ultra long-horizon humanoid navigation tasks.</strong>
 </blockquote>
 
@@ -41,6 +41,20 @@ draft: false
 </div>
 
 <style>
+  .nqa-loss {
+    container-type: inline-size;
+    padding: 0 0.6rem 0.25rem;
+  }
+  .nqa-loss + .nqa-loss {
+    margin-top: 0.375rem;
+  }
+  .nqa-loss .katex-display {
+    margin-block: 0;
+  }
+  /* Size all three formulas to fit the longest one. */
+  .nqa-loss .katex {
+    font-size: 3.1cqw;
+  }
   article:has(#nqa-viewer) .page-heading h1 {
     text-wrap: balance;
   }
@@ -136,12 +150,20 @@ draft: false
     display: grid;
     grid-auto-rows: 1fr;
     gap: 0.4rem;
-    min-width: 0;
-    border: 2px solid var(--color-divider);
     padding: 0.45rem 0.6rem 0.6rem;
   }
-  #nqa-viewer legend {
+  #nqa-viewer fieldset,
+  .nqa-loss {
+    min-width: 0;
+    border: 2px solid var(--color-divider);
+  }
+  #nqa-viewer legend,
+  .nqa-loss legend {
     padding-inline: 0.35rem;
+  }
+  .nqa-loss legend {
+    font-size: 1.125rem;
+    line-height: 1.3;
   }
   #nqa-viewer button {
     cursor: pointer;
@@ -187,7 +209,7 @@ Frontier models can zero-shot complex manipulation tasks (e.g., [GPT-ADA](https:
 However, I also see chaos in how new important problems are defined.
 **<u>The ability to adapt quickly has become more important than ever</u>**, and I was curious about how autonomous agents can acquire it.
 
-## Learning How to Adapt Quickly
+## How to Adapt Quickly
 
 I believe that learning for quick adaptation should be efficient in two ways:
 
@@ -233,7 +255,7 @@ Highlighting successful cases (offline) and improving upon them (online) can lea
 
 We need neural networks to model the actor and the critic.
 First, we can easily define the straight flow actor with $a_\theta=\pi_\theta(s,\epsilon)$.
-Here, $s$ is the current state and $\epsilon\sim \mathcal{N}(0,I_d)$ with $d$ being the action dimension.
+Here, $s$ is the current state and $\epsilon\sim \mathcal{N}(0,I_m)$ with $m$ being the action dimension.
 This is enough to model complex action distributions.
 
 Next, how should we model the critic?
@@ -265,6 +287,47 @@ NQA combines **<u>Noise-conditioned Q-Chunking (NQC)</u>** and **<u>Q-Adjoint An
 In short, NQC highlights +10 rewards over +1 with $Z^\pi$ by taking the maximum over our distributional critic $Q^\pi$,
 and QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fan/)) to our Straight Flow Policy towards the flow representing the tilted behavior distribution formed with $Z^\pi$.
 
+<fieldset class="nqa-loss not-prose">
+  <legend class="metadata normal-case">NQC</legend>
+
+$$
+\mathcal{L}_Q(\phi)
+= \mathbb{E}\left[
+\left(
+Q_\phi(s_0,a_{0:H-1},\epsilon')
+- \left(
+\sum_{i=0}^{H-1}\gamma^i r_i
++ \gamma^H Z_\psi\bigl(s_H,\mu_\theta^\pi(s_H,\epsilon')\bigr)
+\right)
+\right)^2
+\right]
+$$
+
+$$
+\mathcal{L}_Z(\psi)
+= \mathbb{E}_{\substack{\epsilon\sim\mathcal{N}(0,I_m)\\ (s,a_{0:H-1})\sim\mathcal{D}}}
+\Bigl[
+\mathcal{L}_2^\kappa\bigl(
+Q_{\hat{\phi}}(s,a_{0:H-1},\epsilon) - Z_\psi(s,a_{0:n-1})
+\bigr)
+\Bigr]
+$$
+
+</fieldset>
+
+<fieldset class="nqa-loss not-prose">
+  <legend class="metadata normal-case">QAA</legend>
+
+$$
+\mathcal{L}_{\mathrm{AA}}(\theta)
+= \mathbb{E}_{\substack{s\sim\mathcal{D},\,\epsilon\sim\mathcal{N}(0,I_m)\\ t\sim\operatorname{Unif}([0,1])}}
+\Bigl[\bigl\|(\mu_\theta^\pi(s,\epsilon)-\epsilon)
+- \hat{v}_\beta^*\!\bigl((1-t)\epsilon+t\mu_{\bar{\theta}}^\pi(s,\epsilon),\,t;\,s\bigr)
+\bigr\|_2^2\Bigr]
+$$
+
+</fieldset>
+
 ### Performance
 
 <figure class="not-prose">
@@ -275,7 +338,7 @@ and QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fa
 
 <blockquote class="nqa-quote" style="quotes: none;">
 
-**Surprisingly, Straight Flow Policies trained with NQA can solve one of the hardest tasks in OGBench ($\texttt{hmg-navigate}$) using only 1M offline and 0.5M online training steps.**
+**Surprisingly, Straight Flow Policies trained with NQA can solve one of the hardest tasks in OGBench ($\texttt{hmg-navigate}$) using only 1M offline and 0.5M online training steps!**
 
 </blockquote>
 
