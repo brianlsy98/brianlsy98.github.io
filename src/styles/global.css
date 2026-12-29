@@ -151,10 +151,15 @@
 	padding-block: 4px;
 }
 
-/* Keep long inline equations within the reading column. */
+/* Keep wide inline equations scrollable without showing bars in the text. */
 .article-copy :not(.katex-display) > .katex {
 	display: inline-block;
 	max-width: 100%;
 	overflow-x: auto;
+	scrollbar-width: none;
 	vertical-align: middle;
+}
+
+.article-copy :not(.katex-display) > .katex::-webkit-scrollbar {
+	display: none;
 }

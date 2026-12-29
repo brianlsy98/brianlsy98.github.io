@@ -202,7 +202,7 @@ draft: false
 </script>
 
 
-## Robotics Is Improving Chaotically Fast
+## Robotics is Improving Chaotically Fast
 
 It's amazing to see rapid breakthroughs in recent robotics.
 Frontier models can zero-shot complex manipulation tasks (e.g., [GPT-ADA](https://x.com/OpenAI/status/2135014457265009092), [Opus-5.6](https://x.com/claudeai/status/2135145197570859121), ...), and autonomous humanoids are emerging more and more (e.g., [GR00T 2](https://x.com/yukez/status/2119880324075377094), [F.03](https://x.com/adcock_brett/status/2135405574384984472), [The Blind Skateboarder](https://x.com/aditya_bhatt/status/2135065536379666842), [SuperMimic](https://supermimic.github.io/), ...).
@@ -211,7 +211,7 @@ However, I also see chaos in how new important problems are defined.
 
 ## How to Adapt Quickly
 
-I believe that learning for quick adaptation should be efficient in two ways:
+I believe that learning for quick adaptation should be "efficient" in two axis:
 
 ### (1) Compute Efficient
 
@@ -226,7 +226,7 @@ However, there is a limit to the amount of data available, so we should also be 
 This is not limited to physical intelligence; it is also gaining traction in foundation models (e.g., [Muon Optimizer](https://kellerjordan.github.io/posts/muon/), [Flapping Airplanes](https://flappingairplanes.com/), [Language Model Sleep](https://x.com/sang_yun_lee/status/2060083653380816933), ...).
 
 
-## Reinforcement Learning (RL) Is One Way
+## Reinforcement Learning (RL) is One Way
 
 At the moment you need to adapt, prior data may not be effective anymore.
 In this case, we need to quickly collect good-enough data, and RL can play a key role here ([e.g., $\pi_1$ training](https://x.com/kvablack/status/2133374822013092350?Yg=Jg6n7gkvChSYOrm2gcg&s=20)).
@@ -235,8 +235,8 @@ Specifically, for continuous control, it is worth considering the following two:
 ### (1) Straight Flow Policy
 
 **<u>is compute efficient</u>**.
-What I mean by straight flow policy here is a generative policy without iterative ODE/SDE sampling.
-I named it since direct flow policy sampling from t=0 to 1 in a single step forms a straight trajectory within the flow ODE.
+What I mean by straight flow policy here is a generative policy without iterative ordinary differential equation (ODE) solving.
+I named it since direct flow policy sampling from t=0 to 1 in a single-step forms a straight trajectory within the flow ODE.
 
 In short, straight flow policies can theoretically represent any probability distribution with minimal inference overhead. Gaussian policies are inference-efficient but cannot model various other distributions, and standard diffusion and flow policies are inference-inefficient despite their theoretical advantage.
 Straight flow policies improve RL compute efficiency since many algorithms require policy sampling during both training and inference.
@@ -284,8 +284,8 @@ Building upon FAN, we found that [adjoint matching](https://arxiv.org/abs/2409.0
 </figure>
 
 NQA combines **<u>Noise-conditioned Q-Chunking (NQC)</u>** and **<u>Q-Adjoint Anchoring (QAA)</u>**.
-In short, NQC highlights +10 rewards over +1 with $Z^\pi$ by taking the maximum over our distributional critic $Q^\pi$,
-and QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fan/)) to our Straight Flow Policy towards the flow representing the tilted behavior distribution formed with $Z^\pi$.
+NQC highlights rewards of +10 over +1 using $Z^\pi$, which tracks the maximum over our distributional critic $Q^\pi$.
+QAA applies Flow Anchoring (from [FAN](https://brianlsy98.github.io/posts/fan/)) to our Straight Flow Policy, steering it toward the tilted distribution rather than the behavior distribution.
 
 <fieldset class="nqa-loss not-prose">
   <legend class="metadata normal-case">NQC</legend>
