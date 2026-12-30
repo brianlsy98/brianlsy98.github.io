@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "@/components/FormattedDate.astro";
+import HomeLink from "@/components/HomeLink.astro";
 import TagIcon from "@/components/icons/TagIcon.astro";
 
 interface Props {
@@ -20,7 +21,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 };
 ---
 
-<div class="page-heading mb-0 border-0 pe-0 pt-4 text-center max-[1024px]:pt-12">
+<div class="page-heading mb-0 border-0 pe-0 pt-0 min-[1024px]:pt-4 min-[1024px]:text-center">
 	{
 		data.coverImage && (
 			<div class="mb-6 aspect-video">
@@ -35,10 +36,15 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 			</div>
 		)
 	}
-	<h1 class="title text-page-title text-balance hyphens-none">
-		{data.title}
-	</h1>
-	<div class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-reading">
+	<div class="flex items-start gap-2 text-page-title leading-tight min-[1024px]:ps-12">
+		<h1 class="title min-w-0 flex-1 text-page-title text-balance hyphens-none">
+			{data.title}
+		</h1>
+		<div class="flex h-[1lh] items-center">
+			<HomeLink />
+		</div>
+	</div>
+	<div class="mt-2 flex flex-wrap items-center min-[1024px]:justify-center gap-x-3 gap-y-2 text-reading">
 		<p class="text-accent">
 			<FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} /> /{" "}
 			{readingTime}
@@ -53,7 +59,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 		}
 		{
 			!!data.tags?.length && (
-				<span class="inline-flex flex-wrap items-center justify-center gap-x-1">
+				<span class="inline-flex flex-wrap items-center min-[1024px]:justify-center gap-x-1">
 					<TagIcon class="inline-block h-6 w-6" />
 					{data.tags.map((tag, i) => (
 						<>

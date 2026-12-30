@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
 import BaseHead from "@/components/BaseHead.astro";
+import HomeLink from "@/components/HomeLink.astro";
 import { siteConfig } from "@/site.config";
 import type { SiteMeta } from "@/types";
 
@@ -8,9 +8,11 @@ const isHome = Astro.url.pathname === "/";
 
 interface Props {
 	meta: SiteMeta;
+	showHomeLink?: boolean;
 }
 
 const {
+	showHomeLink = !isHome,
 	meta: { articleDate, description = siteConfig.description, ogImage, title },
 } = Astro.props;
 ---
@@ -24,18 +26,7 @@ const {
 	>
 		<hr aria-hidden="true" class="mb-4 border-border" />
 		<main id="main" class="relative">
-			{
-				!isHome && (
-					<a
-						href="/"
-						aria-label="Home"
-						title="Home"
-						class="action absolute -top-0.5 end-0 inline-flex size-10 items-center justify-center p-0"
-					>
-						<Icon name="mdi:home-outline" class="size-7 shrink-0" aria-hidden="true" />
-					</a>
-				)
-			}
+			{showHomeLink && <HomeLink class="absolute -top-0.5 end-0" />}
 			<slot />
 		</main>
 		<footer class="mt-auto pt-16 pb-4 text-center text-reading">

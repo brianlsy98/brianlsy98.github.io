@@ -40,10 +40,10 @@ const actions = [
 			</a>
 		)
 	}
-	<div class:list={[featured && "publication-details flex min-w-0 flex-col justify-end"]}>
-		<h3 class:list={["font-semibold leading-snug", shortTitle ? "text-section whitespace-nowrap" : "text-base"]}>
+	<div class:list={[featured && "publication-details max-[741px]:text-center max-[741px]:text-pretty flex min-w-0 flex-col justify-end"]}>
+		<h3 class:list={["font-semibold leading-snug", shortTitle ? "text-section min-[741px]:whitespace-nowrap" : "text-base"]}>
 			<span>{shortTitle?.name ?? paper.title}</span>
-			{shortTitle && <span class="subtitle text-reading font-normal">{shortTitle.subtitle}</span>}
+			{shortTitle && <span class="subtitle max-[741px]:block max-[741px]:text-balance text-reading font-normal">{shortTitle.subtitle}</span>}
 		</h3>
 		<p class="mt-1">
 			{
@@ -63,7 +63,7 @@ const actions = [
 			{paper.venue} {paper.year}{paper.distinction && ` (${paper.distinction})`}
 		</p>
 		{!featured && paper.summary && <p class="mt-3">{paper.summary}</p>}
-		<div class:list={[featured && "publication-footer mt-2 flex flex-wrap items-end gap-2 whitespace-nowrap"]}>
+		<div class:list={[featured && "publication-footer mt-4 flex flex-col items-center gap-4 whitespace-nowrap min-[741px]:mt-2 min-[741px]:flex-row min-[741px]:flex-wrap min-[741px]:items-end min-[741px]:gap-2"]}>
 			{
 				actions.length > 0 && (
 					<div class:list={["flex", featured ? "gap-[0.3em]" : "mt-3 flex-wrap gap-2 font-mono"]}>
@@ -79,7 +79,7 @@ const actions = [
 			}
 			{
 				tags.length > 0 && (
-					<ul aria-label="Blog tags" class="ms-auto flex shrink-0 gap-x-[0.4em] leading-none text-accent">
+					<ul aria-label="Blog tags" class="min-[741px]:ms-auto flex shrink-0 gap-x-[0.4em] leading-none text-accent">
 						{tags.map((tag, index) => (
 							<li class="inline-flex items-baseline gap-[0.2em]">
 								{index === 0 && <TagIcon class="size-[1em] shrink-0 self-center" />}
@@ -98,12 +98,14 @@ const actions = [
 		container-type: inline-size;
 	}
 
-	.publication-details h3:has(.subtitle) {
-		font-size: min(var(--text-section), 6.3cqi);
-	}
+	@media (width >= 741px) {
+		.publication-details h3:has(.subtitle) {
+			font-size: min(var(--text-section), 6.3cqi);
+		}
 
-	.subtitle {
-		font-size: min(var(--text-reading), 3.9cqi);
+		.subtitle {
+			font-size: min(var(--text-reading), 3.9cqi);
+		}
 	}
 
 	.publication-footer {

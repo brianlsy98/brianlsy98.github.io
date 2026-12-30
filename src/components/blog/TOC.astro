@@ -15,7 +15,7 @@ const toc = generateToc(headings);
 <details open class="mb-6 border-y border-divider py-2">
 	<summary class="cursor-pointer text-center font-bold text-accent">Table of Contents</summary>
 	<nav aria-label="Table of contents" class="px-2">
-		<ul class="mx-auto my-3 w-fit max-w-full space-y-1.5 text-start leading-snug">
+		<ul class="mx-auto my-3 w-fit max-w-full ps-[1.25em] space-y-1.5 text-start leading-snug">
 			{toc.map((heading) => <TOCHeading heading={heading} />)}
 		</ul>
 	</nav>

@@ -33,6 +33,14 @@
 		scrollbar-gutter: stable;
 	}
 
+	@media (width < 741px) {
+		html {
+			--text-page-title: 2rem;
+			--text-section: 1.625rem;
+			--text-reading: 1.125rem;
+		}
+	}
+
 	body {
 		background-color: var(--color-global-bg);
 		@apply text-base;
