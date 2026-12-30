@@ -196,10 +196,6 @@ Huge thanks to Professor Pingali and Eshan for organizing the content together f
 
 <style>
   article:has(.fan-quote) {
-    & .page-heading h1,
-    & .article-copy > :is(h2, h3, .fan-quote) {
-      text-wrap: balance;
-    }
     & :is(.article-copy, .page-heading) a:not(.not-prose) {
       color: #686f4c;
       text-decoration: none;
@@ -209,33 +205,14 @@ Huge thanks to Professor Pingali and Eshan for organizing the content together f
       text-decoration: underline;
     }
     & .article-copy {
-      container-type: inline-size;
-      & > :is(h2, h3) {
-        margin-bottom: 0.5rem;
-      }
-      & > h3 {
-        font-size: 1.125rem;
-        line-height: 1.35;
-      }
-      & > p {
-        margin-block: 0.875rem;
-        text-wrap: pretty;
-      }
-      & > :is(h2, h3) + p {
-        margin-top: 0;
-      }
-      & > p:last-of-type {
-        margin-bottom: 0;
-      }
       & .fan-quote {
-        margin: 1rem auto;
+        text-wrap: balance;
         padding: 0;
         text-align: center;
         line-height: 1.5;
       }
       & .fan-figure {
         display: block;
-        margin: 1.25rem auto;
         cursor: zoom-in;
       }
       & .fan-figure img {
@@ -244,7 +221,6 @@ Huge thanks to Professor Pingali and Eshan for organizing the content together f
       }
       & .fan-result {
         overflow: hidden;
-        margin-bottom: 0;
       }
       & .fan-result img {
         /* Trim the empty bottom of the chart's 1016 × 603 canvas. */
@@ -260,9 +236,3 @@ Huge thanks to Professor Pingali and Eshan for organizing the content together f
     }
   }
 </style>
-
-<script>
-  if (window.matchMedia("(width < 960px)").matches) {
-    document.querySelector("article:has(.fan-quote) details.panel")?.removeAttribute("open");
-  }
-</script>

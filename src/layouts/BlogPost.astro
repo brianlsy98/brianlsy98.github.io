@@ -26,17 +26,15 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 		title,
 	}}
 >
-	<article class="grow break-words" data-pagefind-body>
+	<article class="blog-post mx-auto max-w-[52rem] break-words" data-pagefind-body>
 		<div id="blog-hero"><Masthead content={post} readingTime={readingTime} /></div>
-		<div class="flex flex-col gap-4 min-[960px]:flex-row min-[960px]:items-start">
-			{!!headings.length && <TOC headings={headings} />}
-			<div class="panel prose article-copy w-full max-w-none min-[960px]:flex-1">
-				<slot />
-			</div>
+		{!!headings.length && <TOC headings={headings} />}
+		<div class="prose article-copy max-w-none">
+			<slot />
 		</div>
 	</article>
 	<button
-		class="hover:border-link fixed end-4 bottom-8 z-90 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center border-2 bg-global-bg border-divider opacity-0 transition-all transition-discrete duration-300 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12"
+		class="hover:border-link ms-auto mt-6 z-90 flex h-10 w-10 min-[1024px]:fixed min-[1024px]:bottom-8 min-[1024px]:translate-y-28 cursor-pointer items-center justify-center border-2 bg-global-bg border-divider min-[1024px]:opacity-0 transition-all transition-discrete duration-300 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 min-[1024px]:end-8 sm:h-12 sm:w-12"
 		data-show="false"
 		id="to-top-btn"
 	>

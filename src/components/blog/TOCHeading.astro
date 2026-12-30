@@ -10,14 +10,14 @@ const {
 } = Astro.props;
 ---
 
-<li class={`${depth > 2 ? "ms-2" : ""}`}>
+<li class:list={[depth === 2 && "list-disc"]}>
 	<a
-		class={`block hover:underline ${depth <= 2 ? "text-sm font-semibold" : "mt-1 text-sm text-accent"}`}
+		class={`block text-balance hover:underline ${depth <= 2 ? "font-bold tracking-tight" : "mt-1 text-accent"}`}
 		href={`#${slug}`}>{text}</a
 	>
 	{
 		!!children.length && (
-			<ul class="border-s border-border ps-1">
+			<ul class="list-none border-s-2 border-divider ps-3">
 				{children.map((subheading) => (
 					<Astro.self heading={subheading} />
 				))}

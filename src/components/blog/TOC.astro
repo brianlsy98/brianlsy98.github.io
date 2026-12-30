@@ -12,10 +12,10 @@ const { headings } = Astro.props;
 const toc = generateToc(headings);
 ---
 
-<details open class="panel min-[960px]:sticky min-[960px]:top-5 min-[960px]:max-h-[calc(100vh-2.5rem)] min-[960px]:w-56 min-[960px]:shrink-0 min-[960px]:overflow-y-auto">
-	<summary class="cursor-pointer font-semibold">Table of Contents</summary>
-	<nav aria-label="Table of contents">
-		<ul class="mt-3 space-y-1.5">
+<details open class="mb-6 border-y border-divider py-2">
+	<summary class="cursor-pointer text-center font-bold text-accent">Table of Contents</summary>
+	<nav aria-label="Table of contents" class="px-2">
+		<ul class="mx-auto my-3 w-fit max-w-full space-y-1.5 text-start leading-snug">
 			{toc.map((heading) => <TOCHeading heading={heading} />)}
 		</ul>
 	</nav>

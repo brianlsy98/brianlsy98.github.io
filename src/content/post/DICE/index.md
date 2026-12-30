@@ -100,7 +100,7 @@ The following figure shows the t-SNE (t-Distributed Stochastic Neighbor Embeddin
 <img
   src="/post/DICE/figures/tsne_result.svg"
   alt="TSNE"
-  style="display: block; width: 70%; max-width: 500px; margin: 1.5rem auto;"
+  style="width: 70%; max-width: 500px;"
 />
 
 We can observe that the learned embeddings of the positive pairs are well clustered!

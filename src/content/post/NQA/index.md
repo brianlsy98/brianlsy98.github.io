@@ -1,7 +1,7 @@
 ---
 title: "Towards Data- & Compute-Efficient Reinforcement Learning"
 description: "Distributional RL with FAN and adjoint matching."
-publishDate: "2026-12-28"
+publishDate: "2026-12-30"
 tags: ["RL", "Diffusion"]
 showOnSite: true
 draft: false
@@ -10,12 +10,12 @@ draft: false
 ## TL;DR
 
 <blockquote class="nqa-quote">
-  <strong>We propose <a href="https://arxiv.org/abs/2612.35966">NQA</a>:<br>
+  <strong>We propose <a href="https://arxiv.org/abs/2612.35966">Noise-conditioned Q-Adjoint Anchoring (NQA)</a>:<br>
   a <u>Data- & Compute-Efficient</u> Offline-to-Online RL algorithm<br>
   that solves ultra long-horizon humanoid navigation tasks.</strong>
 </blockquote>
 
-<div id="nqa-viewer" class="not-prose">
+<div id="nqa-viewer" class="post-viewer not-prose">
   <img class="mx-auto w-full max-w-md" width="320" height="320" src="/post/NQA/previews/nqa-humanoidmaze-giant-task4.webp" alt="humanoidmaze-giant, task 4" loading="lazy" />
   <div class="nqa-controls">
     <fieldset>
@@ -55,12 +55,6 @@ draft: false
   .nqa-loss .katex {
     font-size: 3.1cqw;
   }
-  article:has(#nqa-viewer) .page-heading h1 {
-    text-wrap: balance;
-  }
-  .article-copy:has(> #nqa-viewer) {
-    container-type: inline-size;
-  }
   article:has(#nqa-viewer) :is(.article-copy, .page-heading) a:not(.not-prose) {
     color: #686f4c;
     text-decoration: none;
@@ -69,26 +63,7 @@ draft: false
   article:has(#nqa-viewer) :is(.article-copy, .page-heading) a:not(.not-prose):is(:hover, :focus-visible) {
     text-decoration: underline;
   }
-  .article-copy:has(> #nqa-viewer) > :is(h2, h3) {
-    text-wrap: balance;
-    margin-bottom: 0.5rem;
-  }
-  .article-copy:has(> #nqa-viewer) > h3 {
-    font-size: 1.125rem;
-    line-height: 1.35;
-  }
-  .article-copy:has(> #nqa-viewer) > p {
-    margin-block: 0.875rem;
-    text-wrap: pretty;
-  }
-  .article-copy:has(> #nqa-viewer) > h3 + p {
-    margin-top: 0;
-  }
-  .article-copy:has(> #nqa-viewer) > p:last-child {
-    margin-bottom: 0;
-  }
   .article-copy .nqa-quote {
-    margin: 1rem auto;
     padding: 0;
     text-align: center;
     text-wrap: balance;
@@ -130,7 +105,7 @@ draft: false
     text-align: center;
     text-wrap: balance;
     color: var(--color-accent);
-    font-size: clamp(0.875rem, 2.25cqi, 0.96875rem);
+    font-size: inherit;
     font-weight: 700;
     font-style: italic;
     line-height: 1.35;
@@ -159,17 +134,17 @@ draft: false
   }
   #nqa-viewer legend,
   .nqa-loss legend {
+    font: 700 var(--text-reading) var(--font-sans);
     padding-inline: 0.35rem;
   }
   .nqa-loss legend {
-    font-size: 1.125rem;
     line-height: 1.3;
   }
   #nqa-viewer button {
     cursor: pointer;
     border: 1px solid var(--color-divider);
     padding: 0.45rem 0;
-    font: 0.875rem var(--font-mono);
+    font: var(--text-reading) var(--font-sans);
   }
   #nqa-viewer fieldset:last-of-type {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -187,9 +162,6 @@ draft: false
 <script>
   const viewer = document.getElementById("nqa-viewer");
   const preview = viewer.querySelector("img");
-  if (window.matchMedia("(width < 960px)").matches) {
-    viewer.closest("article")?.querySelector("details.panel")?.removeAttribute("open");
-  }
   viewer.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.getAttribute("aria-pressed") === "true") return;
@@ -207,30 +179,34 @@ draft: false
 It's amazing to see rapid breakthroughs in recent robotics.
 Frontier models can zero-shot complex manipulation tasks (e.g., [GPT-ADA](https://x.com/OpenAI/status/2135014457265009092), [Opus-5.6](https://x.com/claudeai/status/2135145197570859121), ...), and autonomous humanoids are emerging more and more (e.g., [GR00T 2](https://x.com/yukez/status/2119880324075377094), [F.03](https://x.com/adcock_brett/status/2135405574384984472), [The Blind Skateboarder](https://x.com/aditya_bhatt/status/2135065536379666842), [SuperMimic](https://supermimic.github.io/), ...).
 However, I also see chaos in how new important problems are defined.
-**<u>The ability to adapt quickly has become more important than ever</u>**, and I was curious about how autonomous agents can acquire it.
+**<u>The ability to learn quickly has become more important than ever</u>**, and I was curious about how autonomous agents can acquire it.
 
-## How to Adapt Quickly
+## How to make Autonomous Agents Learn Quickly
 
-I believe that learning for quick adaptation should be "efficient" in two axis:
+Quick learning should be done "efficiently" in two axis:
 
-### (1) Compute Efficient
+### (1) Compute Efficiently
 
 Time is gold. Both training and inference can benefit from **<u>high-throughput, low-latency</u>** mechanisms.
 These can be achieved with parallel computing units such as GPUs (e.g., [Flash Attention](https://arxiv.org/abs/2205.14135), [Mixture-of-Kittens](https://x.com/stuart_sul/status/2084670945713893725), ...), or algorithms that are mathematically well-crafted (e.g., [PPO](https://arxiv.org/abs/1707.06347), [Mamba](https://arxiv.org/abs/2312.00752), [Gated Delta Net](https://arxiv.org/abs/2412.06464), [Score Centering](https://x.com/mrtnm/status/2100997113903477121), ...).
 Using small models also plays a big role.
 
-### (2) Data Efficient
+### (2) Data Efficiently
 
 One may say that time is the only thing that matters.
 However, there is a limit to the amount of data available, so we should also be able to **<u>make the most of the data we have</u>**.
 This is not limited to physical intelligence; it is also gaining traction in foundation models (e.g., [Muon Optimizer](https://kellerjordan.github.io/posts/muon/), [Flapping Airplanes](https://flappingairplanes.com/), [Language Model Sleep](https://x.com/sang_yun_lee/status/2060083653380816933), ...).
 
 
-## Reinforcement Learning (RL) is One Way
+## What to target in Reinforcement Learning (RL)
 
 At the moment you need to adapt, prior data may not be effective anymore.
 In this case, we need to quickly collect good-enough data, and RL can play a key role here ([e.g., $\pi_1$ training](https://x.com/kvablack/status/2133374822013092350?Yg=Jg6n7gkvChSYOrm2gcg&s=20)).
 Specifically, for continuous control, it is worth considering the following two:
+
+<figure class="not-prose">
+  <img class="block w-full h-auto" width="1680" height="524" src="/post/NQA/figures/NQA-Straight-Flow-Offline-to-Online-light.svg" alt="A straight flow policy maps noise to an action in a single step. Offline-to-online RL trains a policy on prior data, then refines it through interaction with the environment." />
+</figure>
 
 ### (1) Straight Flow Policy
 
@@ -248,7 +224,7 @@ We don't need to explore from scratch when we already have a good set of traject
 Highlighting successful cases (offline) and improving upon them (online) can lead to a performance boost with less data.
 
 <blockquote class="nqa-quote">
-  <strong>Then, how should we best train <u>Straight Flow Policies</u> with <u>Offline-to-Online RL</u>?</strong>
+  <strong>Then, how should we best train the <u>Straight Flow Policy</u> with <u>Offline-to-Online RL</u>?</strong>
 </blockquote>
 
 ## The Magic Black Box Should Model "Distributions"
@@ -279,7 +255,7 @@ Building upon FAN, we found that [adjoint matching](https://arxiv.org/abs/2409.0
   <div class="overflow-hidden">
     <img class="block w-full -my-[3%]" src="/post/NQA/figures/NQA-Overview.svg" alt="NQA overview" />
   </div>
-  <figcaption class="mt-2 text-center text-sm text-accent text-balance">(Left) QAA applies Flow Anchoring to the Straight Flow Policy towards the tilted distribution.<br>
+  <figcaption class="text-center text-accent text-balance">(Left) QAA applies Flow Anchoring to the Straight Flow Policy towards the tilted distribution.<br>
   (Right) NQC extracts the maximum of Q-chunking critics that model distributional returns.</figcaption>
 </figure>
 
@@ -332,7 +308,7 @@ $$
 
 <figure class="not-prose">
   <img class="block w-full" src="/post/NQA/figures/NQA-Performance.svg" alt="Average task success versus training and inference runtime, alongside NQA learning curves for five humanoid navigation tasks." />
-  <figcaption class="mt-2 text-center text-sm text-accent text-balance">(Left) NQA's average success rate on OGBench is astonishing.<br>
+  <figcaption class="text-center text-accent text-balance">(Left) NQA's average success rate on OGBench is astonishing.<br>
   (Right) NQA reaches >90% success on all five 100M humanoid navigation tasks in OGBench.</figcaption>
 </figure>
 
@@ -341,5 +317,13 @@ $$
 **Surprisingly, Straight Flow Policies trained with NQA can solve one of the hardest tasks in OGBench ($\texttt{hmg-navigate}$) using only 1M offline and 0.5M online training steps!**
 
 </blockquote>
+
+<figure class="not-prose">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/post/NQA/previews/nqa-humanoidmaze-giant-article-still.webp" />
+    <img class="block w-full" width="595" height="89" src="/post/NQA/previews/nqa-humanoidmaze-giant-article.webp" alt="Five maze trajectories in yellow, each reaching its red goal." loading="lazy" />
+  </picture>
+  <figcaption class="text-center text-accent text-balance">NQA achieves <strong>&gt;90% average success</strong> on hmg-navigate. Tasks 1–5 appear from left to right.</figcaption>
+</figure>
 
 Sounds promising, right? Please check out our full [paper](https://arxiv.org/abs/2612.35966) for more details. Happy Holidays! 🎄🎅

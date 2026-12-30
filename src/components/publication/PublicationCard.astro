@@ -28,14 +28,10 @@ const actions = [
 ].filter(({ href }) => href !== undefined);
 ---
 
-<div
-	class:list={[
-		figure && "grid grid-cols-1 items-start gap-3 sm:gap-4 min-[741px]:grid-cols-[clamp(224px,30vw,300px)_1fr]",
-	]}
->
+<div class:list={[figure && "grid h-full grid-cols-1 gap-4 min-[741px]:grid-cols-[28%_1fr] min-[741px]:gap-6"]}>
 	{
 		figure && (
-			<a href={figure.src} class="block aspect-[16/10] w-full self-center overflow-hidden border-2 border-border">
+			<a href={figure.src} class="block aspect-[16/10] w-full self-center max-[741px]:w-[82%] max-[741px]:max-w-64 max-[741px]:justify-self-center overflow-hidden border-2 border-border">
 				<img
 					alt={`Figure for ${paper.title}`}
 					class:list={["h-full w-full object-contain", figure.crop]}
@@ -44,18 +40,49 @@ const actions = [
 			</a>
 		)
 	}
-	<div>
-		<div class="publication-heading">
-			<h3 class:list={["font-semibold leading-snug", shortTitle ? "text-2xl text-balance" : "text-base"]}>
-				<span>{shortTitle?.name ?? paper.title}</span>
-				{shortTitle && <span class="subtitle text-base font-normal leading-snug">{shortTitle.subtitle}</span>}
-			</h3>
+	<div class:list={[featured && "publication-details flex min-w-0 flex-col justify-end"]}>
+		<h3 class:list={["font-semibold leading-snug", shortTitle ? "text-section whitespace-nowrap" : "text-base"]}>
+			<span>{shortTitle?.name ?? paper.title}</span>
+			{shortTitle && <span class="subtitle text-reading font-normal">{shortTitle.subtitle}</span>}
+		</h3>
+		<p class="mt-1">
+			{
+				authors.map((author, index) => {
+					const isProfileAuthor = author === "Sungyoung Lee";
+					const name = isProfileAuthor || index === 0 || (!featured && index === authors.length - 1)
+						? author
+						: featured
+							? author.replace(/^(\S).* (\S+)$/, "$1. $2")
+							: author.replace(/(\S)\S*(?= )/g, "$1.");
+					const highlight = isProfileAuthor && "text-accent font-semibold underline";
+					return <>{index > 0 && ", "}<span class:list={[highlight, featured && "whitespace-nowrap"]}>{name}</span></>;
+				})
+			}
+		</p>
+		<p class:list={["italic", featured ? "mt-1" : "metadata mt-2 normal-case"]}>
+			{paper.venue} {paper.year}{paper.distinction && ` (${paper.distinction})`}
+		</p>
+		{!featured && paper.summary && <p class="mt-3">{paper.summary}</p>}
+		<div class:list={[featured && "publication-footer mt-2 flex flex-wrap items-end gap-2 whitespace-nowrap"]}>
+			{
+				actions.length > 0 && (
+					<div class:list={["flex", featured ? "gap-[0.3em]" : "mt-3 flex-wrap gap-2 font-mono"]}>
+						{actions.map(({ label, href, external }) =>
+							href ? (
+								<a class="action" href={href} target={external ? "_blank" : undefined}>{label}</a>
+							) : (
+								<button class="action cursor-not-allowed text-accent" type="button" disabled>{label}</button>
+							)
+						)}
+					</div>
+				)
+			}
 			{
 				tags.length > 0 && (
-					<ul aria-label="Blog tags" class="flex flex-wrap justify-end gap-x-2 text-sm text-accent">
+					<ul aria-label="Blog tags" class="ms-auto flex shrink-0 gap-x-[0.4em] leading-none text-accent">
 						{tags.map((tag, index) => (
-							<li class="inline-flex items-center gap-1">
-								{index === 0 && <TagIcon class="size-5 shrink-0" />}
+							<li class="inline-flex items-baseline gap-[0.2em]">
+								{index === 0 && <TagIcon class="size-[1em] shrink-0 self-center" />}
 								<a class="hover:underline" href={`/tags/${tag}/`}>#{tag}</a>
 							</li>
 						))}
@@ -63,61 +90,35 @@ const actions = [
 				)
 			}
 		</div>
-		<p class="mt-1">
-			{
-				authors.map((author, index) => {
-					const isProfileAuthor = author === "Sungyoung Lee";
-					const name = isProfileAuthor || index === 0 || index === authors.length - 1
-						? author
-						: author.replace(/(\S)\S*(?= )/g, "$1.");
-					const highlight = isProfileAuthor && "text-accent font-semibold underline";
-					return <>{index > 0 && ", "}<span class:list={[highlight]}>{name}</span></>;
-				})
-			}
-		</p>
-		<p class="metadata mt-2 normal-case italic">{paper.venue} {paper.year}{paper.distinction && ` (${paper.distinction})`}</p>
-		{paper.summary && <p class="mt-3">{paper.summary}</p>}
-		{
-			actions.length > 0 && (
-				<div class="mt-3 flex flex-wrap gap-2 font-mono">
-					{actions.map(({ label, href, external }) =>
-						href ? (
-							<a class="action" href={href} target={external ? "_blank" : undefined}>{label}</a>
-						) : (
-							<button class="action cursor-not-allowed text-accent" type="button" disabled>{label}</button>
-						)
-					)}
-				</div>
-			)
-		}
 	</div>
 </div>
 
 <style>
-	.publication-heading {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.5rem;
+	.publication-details {
+		container-type: inline-size;
 	}
 
-	@media (max-width: 620px), (741px <= width < 960px) {
-		.publication-heading {
-			display: grid;
-			grid-template-columns: auto 1fr;
-			row-gap: 0;
-		}
+	.publication-details h3:has(.subtitle) {
+		font-size: min(var(--text-section), 6.3cqi);
+	}
 
-		.publication-heading h3:has(.subtitle) {
-			display: contents;
-		}
+	.subtitle {
+		font-size: min(var(--text-reading), 3.9cqi);
+	}
 
-		.subtitle, .publication-heading h3:only-child {
-			grid-column: 1 / -1;
-		}
+	.publication-footer {
+		font-size: min(var(--text-reading), 7.5cqi);
+	}
 
-		.publication-heading ul {
-			grid-area: 1 / 2;
+	.publication-footer .action {
+		font-size: inherit;
+		padding: 0.35em 0.45em;
+	}
+
+	@container (max-width: 26rem) {
+		.publication-footer .action {
+			padding-inline: 0.25em;
+			border-width: 1px;
 		}
 	}
 </style>

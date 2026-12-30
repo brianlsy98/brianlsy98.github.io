@@ -20,7 +20,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 };
 ---
 
-<div class="page-heading">
+<div class="page-heading mb-0 border-0 pe-0 pt-4 text-center max-[1024px]:pt-12">
 	{
 		data.coverImage && (
 			<div class="mb-6 aspect-video">
@@ -35,11 +35,11 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 			</div>
 		)
 	}
-	<h1 class="title">
+	<h1 class="title text-page-title text-balance hyphens-none">
 		{data.title}
 	</h1>
-	<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-		<p class="metadata">
+	<div class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-reading">
+		<p class="text-accent">
 			<FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} /> /{" "}
 			{readingTime}
 		</p>

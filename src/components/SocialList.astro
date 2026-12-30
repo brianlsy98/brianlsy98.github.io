@@ -23,20 +23,20 @@ const socialLinks: {
 		name: "mdi:school-outline",
 	},
 	{
-		friendlyName: "LinkedIn",
-		link: "https://www.linkedin.com/in/brianlsy/",
-		name: "mdi:linkedin",
-	},
-	{
 		friendlyName: "X",
 		link: "https://x.com/brianlsy98",
 		name: "mdi:X",
+	},
+	{
+		friendlyName: "LinkedIn",
+		link: "https://www.linkedin.com/in/brianlsy/",
+		name: "mdi:linkedin",
 	},
 ];
 ---
 
 <div class="flex flex-wrap items-end gap-x-3">
-	<ul class="flex flex-1 items-center gap-x-3 sm:flex-initial">
+	<ul class="flex flex-1 items-center gap-x-3 max-[370px]:gap-x-0.5 sm:flex-initial">
 		{
 			socialLinks.map(({ friendlyName, link, name }) => (
 				<li class="flex">

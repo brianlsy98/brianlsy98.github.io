@@ -16,7 +16,7 @@ const { as: Tag = "div", post, withDesc = true } = Astro.props;
 	date={post.data.publishDate}
 	dateTimeOptions={{ timeZone: "UTC", month: "short" }}
 />
-<Tag class="text-base font-bold">
+<Tag class="text-reading leading-tight font-bold">
 	{post.data.draft && <span class="text-accent">(Draft) </span>}
 	<a class="hover:underline" href={`/posts/${post.id}/`}>
 		{post.data.title}

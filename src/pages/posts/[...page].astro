@@ -42,13 +42,13 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 
 <PageLayout meta={meta}>
 	<div class="page-heading flex items-center gap-3">
-		<h1 class="title">Blog</h1>
+		<h1 class="title text-page-title">Blog</h1>
 		<a class="text-accent" href="/rss.xml" target="_blank">
 			<span class="sr-only">RSS feed</span>
 			<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 		</a>
 	</div>
-	<p class="mb-5 border-s-[3px] border-global-text py-1 ps-4">
+	<p class="mb-5 border-s-[3px] border-global-text py-1 ps-4 text-reading">
 		This is where I introduce my research through blog posts.
 		Hope you find them interesting!
 	</p>
@@ -57,10 +57,10 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			{
 				pinnedPosts.length > 0 && (
 					<section class="mb-6">
-						<h2 class="section-title mb-3">Pinned Posts</h2>
+						<h2 class="section-title text-section mb-3">Pinned Posts</h2>
 						<ul class="space-y-4" role="list">
 							{pinnedPosts.map((p) => (
-								<li class="panel">
+								<li class="panel text-reading [&_.metadata]:text-reading">
 									<PostPreview post={p} />
 								</li>
 							))}
@@ -71,13 +71,13 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			{
 				descYearKeys.map((yearKey) => (
 					<section class="mb-6">
-						<h2 id={`year-${yearKey}`} class="section-title">
+						<h2 id={`year-${yearKey}`} class="section-title text-section">
 							<span class="sr-only">Posts in</span>
 							{yearKey}
 						</h2>
 						<ul class="mt-3 space-y-4 text-start">
 							{groupedByYear[yearKey]?.map((p) => (
-								<li class="panel">
+								<li class="panel text-reading [&_.metadata]:text-reading">
 									<PostPreview post={p} />
 								</li>
 							))}
@@ -90,14 +90,14 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 		{
 			!!uniqueTags.length && (
 				<aside class="panel">
-					<h2 class="section-title mb-3 flex items-center gap-2">
+					<h2 class="section-title text-section mb-3 flex items-center gap-2">
 						Tags
 						<TagIcon class="h-6 w-6" />
 					</h2>
 					<ul class="flex flex-wrap gap-2">
 						{uniqueTags.map((tag) => (
 							<li>
-								<a class="action flex items-center justify-center" href={`/tags/${tag}/`}>
+								<a class="action flex text-reading items-center justify-center" href={`/tags/${tag}/`}>
 									<span aria-hidden="true">#</span>
 									<span class="sr-only">View all posts with the tag</span>
 									{tag}
@@ -106,7 +106,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 						))}
 					</ul>
 					<span class="mt-4 block sm:text-end">
-						<a class="hover:text-link" href="/tags/">
+						<a class="text-reading hover:text-link" href="/tags/">
 							View all <span aria-hidden="true">→</span>
 							<span class="sr-only">blog tags</span>
 						</a>

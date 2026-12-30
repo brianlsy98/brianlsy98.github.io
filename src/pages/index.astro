@@ -14,36 +14,38 @@ const selectedPublications = researchPapers.filter((paper) => paper.selected);
 			"I work on improving the efficiency of expressive machine learning (ML) algorithms.",
 	}}
 >
-	<section class="panel mb-8 grid items-center gap-5 min-[741px]:grid-cols-[192px_1fr]">
+	<section class="panel mb-8 grid gap-3 min-[741px]:grid-cols-[192px_1fr] min-[741px]:gap-6">
 		<img
 			alt="Portrait of Sungyoung Lee"
-			class="mx-auto size-48 object-cover"
+			class="mx-auto size-48 object-cover min-[741px]:h-full min-[741px]:min-h-48"
 			height="192"
 			src="/sungyoung.jpg"
 			width="192"
 		/>
-		<div class="space-y-3">
-			<h1 class="title text-[40px]">Sungyoung Lee</h1>
-			<p>Hi all, welcome! Please call me <strong>Sy</strong>.</p>
-			<p class="border-s-[3px] border-global-text py-1 ps-4 text-left">
-				I am interested in data- and compute- efficient machine learning for latency critical applications.<br />
-				My current focus is on Reinforcement Learning, Robotics, and Edge AI systems.
-			</p>
-			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-				<p><a class="text-link no-underline hover:underline underline-offset-[3px]" href="/about/">(More details)</a></p>
-				<SocialList />
+		<div class="flex min-w-0 flex-col justify-center gap-2 text-reading max-[741px]:text-center">
+			<div class="mb-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 min-[741px]:-mt-1 min-[741px]:justify-between">
+				<h1 class="title text-page-title">Sungyoung Lee</h1>
+				<div class="flex flex-wrap items-center gap-x-3 gap-y-1 max-[370px]:gap-x-1">
+					<SocialList />
+					<a class="text-link no-underline hover:underline underline-offset-[3px]" href="/about/">(More details)</a>
+				</div>
 			</div>
+			<p>Hi y'all, welcome! Please call me <strong>Sy</strong>.</p>
+			<p class="border-s-[3px] border-global-text py-1 ps-4 text-left">
+				I am interested in data- and compute- efficient machine learning for latency critical applications.
+				My current focus is on RL, Robotics, and Edge AI systems.
+			</p>
 		</div>
 	</section>
 	<section id="publications">
 		<div class="section-heading">
-			<h2 class="section-title">Selected Publications</h2>
-			<a class="text-sm text-link" href="/publications/">View all publications →</a>
+			<h2 class="section-title text-section">Selected Publications</h2>
+			<a class="text-reading text-link" href="/publications/">View all publications →</a>
 		</div>
 		<ul class="grid gap-4 min-[741px]:auto-rows-fr" role="list">
 			{
 				selectedPublications.map((paper) => (
-					<li class="panel">
+					<li class="panel text-reading min-[741px]:pb-[19px]">
 						<PublicationCard paper={paper} featured />
 					</li>
 				))

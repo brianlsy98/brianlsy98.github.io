@@ -8,6 +8,9 @@
 @theme {
 	--font-sans: "Lato", system-ui, sans-serif;
 	--text-base--line-height: 1.6;
+	--text-page-title: 2.5rem;
+	--text-section: 2rem;
+	--text-reading: 1.25rem;
 
 	--color-global-bg: #f7f4ed;
 	--color-global-text: #404230;
@@ -162,4 +165,71 @@
 
 .article-copy :not(.katex-display) > .katex::-webkit-scrollbar {
 	display: none;
+}
+
+.blog-post {
+	font-size: var(--text-reading);
+}
+
+.blog-post .article-copy {
+	container-type: inline-size;
+	line-height: 1.6;
+}
+
+.blog-post .article-copy :is(h2, h3) {
+	font-weight: 700;
+	line-height: 1.25;
+	margin-block: 2.1875rem 0.875rem;
+	text-wrap: balance;
+}
+
+.blog-post .article-copy h2 {
+	font-size: var(--text-section);
+}
+
+.blog-post .article-copy h3 {
+	font-size: inherit;
+	margin-top: 1.5rem;
+}
+
+.blog-post .article-copy > p {
+	margin-block: 1em;
+	text-wrap: pretty;
+}
+
+/* Markdown can wrap standalone images and linked figures in a paragraph. */
+.blog-post .article-copy
+	> :is(figure, img, .post-viewer, p:has(> img:only-child, > a:only-child > img)) {
+	margin-block: 1.5rem;
+}
+
+.blog-post .article-copy > img,
+.blog-post .article-copy > p > img:only-child {
+	display: block;
+	margin-inline: auto;
+}
+
+.blog-post .article-copy > p > img:only-child {
+	margin-block: 0;
+}
+
+.blog-post .article-copy > blockquote {
+	margin-block: 1.5rem;
+}
+
+.blog-post .article-copy > :first-child {
+	margin-top: 0;
+}
+
+.blog-post .article-copy > :last-child {
+	margin-bottom: 0;
+}
+
+.blog-post .article-copy :is(table, code, blockquote, figcaption) {
+	font-size: var(--text-reading);
+}
+
+.blog-post figcaption {
+	margin-top: 0.625rem;
+	line-height: 1.45;
 }

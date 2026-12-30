@@ -18,7 +18,7 @@ const experience = {
 			alt: "Seoul National University",
 			src: "/snu.jpg",
 			title:
-				"B.S. in EECS (Summa Cum Laude) from Seoul National University (Advisor: Prof. Deog-Kyoon Jeong).",
+				"B.S. in Electrical Engineering and Computer Science (Summa Cum Laude) from Seoul National University (Advisor: Prof. Deog-Kyoon Jeong).",
 			description: "Samsung 28nm, TSMC 40nm Tape-out Experience on Wireline Interface Circuits.",
 		},
 		{
@@ -40,19 +40,16 @@ const experience = {
 ---
 
 <PageLayout meta={meta}>
-	<div class="space-y-4">
+	<div class="space-y-4 text-reading">
+		<h1 class="title text-page-title pe-12 pt-1">About</h1>
 		{
-			Object.entries(experience).map(([section, entries], index) => (
+			Object.entries(experience).map(([section, entries]) => (
 				<>
-					{index === 0 ? (
-						<h1 class="title pe-12 pt-1">{section}</h1>
-					) : (
-						<h2 class="title border-t border-border pt-4">{section}</h2>
-					)}
+					<h2 class="section-title text-section border-t border-border pt-4">{section}</h2>
 					{entries.map(({ alt, src, title, description }) => (
 						<div class="panel flex items-center gap-4">
-							<div class="h-14 w-14 shrink-0 p-1">
-								<img alt={alt} class="h-full w-full object-contain" height="56" src={src} width="56" />
+							<div class="size-16 shrink-0 sm:size-20">
+								<img alt={alt} class="h-full w-full object-contain" height="80" src={src} width="80" />
 							</div>
 							<div>
 								<p class="mb-0"><strong class="text-accent">{title}</strong></p>
@@ -63,7 +60,7 @@ const experience = {
 				</>
 			))
 		}
-		<h2 class="title border-t border-border pt-4">Honors and Awards</h2>
+		<h2 class="section-title text-section border-t border-border pt-4">Honors and Awards</h2>
 		<ul class="panel list-inside list-disc space-y-2" role="list">
 			<li>
 				DAC Young Fellowship, 62nd Design Automation Conference (DAC)
